@@ -32,19 +32,6 @@ jobs:
 
       - run: go test -race ./...
   mac:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
-        with:
-          #go-version: 1.19
-          go-version-file: 'go.mod'
-          check-latest: true
-      - run: brew install pass age
-      - run: |
-          git clone https://github.com/FiloSottile/passage /tmp/passage
-          cd /tmp/passage
-          make install PREFIX="$(brew --cellar)/passage/$(git describe --tags)"
-          brew link passage
-
-      - run: go test -race ./...
+    uses: open-cli-collective/mac-relay/.github/workflows/build.yml@a7b2aa268a019092782bf5559c5aa0e85e011e23
+    with:
+      task: mac

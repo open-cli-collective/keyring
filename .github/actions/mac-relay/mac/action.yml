@@ -1,0 +1,25 @@
+name: mac
+description: Run the mac checks on macOS
+inputs:
+  parameters:
+    description: Matrix values
+    default: '{}'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v6
+      with:
+          #go-version: 1.19
+        go-version-file: 'go.mod'
+        check-latest: true
+    - run: brew install pass age
+      shell: bash
+    - run: |
+        git clone https://github.com/FiloSottile/passage /tmp/passage
+        cd /tmp/passage
+        make install PREFIX="$(brew --cellar)/passage/$(git describe --tags)"
+        brew link passage
+
+      shell: bash
+    - run: go test -race ./...
+      shell: bash
