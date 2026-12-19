@@ -21,7 +21,7 @@ jobs:
     name: lint
     strategy:
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -38,3 +38,7 @@ jobs:
       #  uses: golangci/golangci-lint-action@v8
       #  with:
       #    version: v2.1
+  lint-macos:
+    uses: open-cli-collective/mac-relay/.github/workflows/build.yml@a7b2aa268a019092782bf5559c5aa0e85e011e23
+    with:
+      task: lint
